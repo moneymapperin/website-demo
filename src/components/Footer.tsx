@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Shield, ChevronDown, Mail } from 'lucide-react';
-import logoImg from '../assets/logo.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 import playBadge from '../assets/badges/google-play-badge.webp';
 import { APK_FILE_NAME, getApkDownloadHref, PLAY_STORE_URL } from '../config/appDownload';
 
@@ -122,7 +122,7 @@ export const Footer: React.FC = () => {
           <div className="lg:col-span-4 text-left">
             <div className="flex items-center gap-2.5">
               <img
-                src={logoImg}
+                src={MONEYMAPPER_LOGO}
                 alt="MoneyMapper"
                 loading="lazy"
                 decoding="async"

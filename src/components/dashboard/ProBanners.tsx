@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import quarterlyImg from '../../assets/app/quarterly_plan.png';
-import halfYearlyImg from '../../assets/app/half_yearly_2.png';
-import yearlyImg from '../../assets/app/yearly_plan_1.png';
+import quarterlyImg from '../../assets/app/quarterly_plan.webp';
+import halfYearlyImg from '../../assets/app/half_yearly_2.webp';
+import yearlyImg from '../../assets/app/yearly_plan_1.webp';
 
 export interface ProBannersProps {
   isPro?: boolean;

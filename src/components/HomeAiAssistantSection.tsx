@@ -1,6 +1,6 @@
 import React from 'react';
 import { Database, Send, Sparkles } from 'lucide-react';
-import mascotImg from '../assets/app/mascot.png';
+import mascotImg from '../assets/app/mascot.webp';
 
 export const HomeAiAssistantSection: React.FC = () => {
   return (

@@ -11,41 +11,41 @@ import { AppShell } from './components/app/AppShell';
 import { PublicLayout } from './components/PublicLayout';
 
 import { HomePage } from './pages/HomePage';
-import { FeaturesPage } from './pages/FeaturesPage';
-import { InsightsMarketingPage } from './pages/InsightsMarketingPage';
-import { PricingPage } from './pages/PricingPage';
-import { AboutPage } from './pages/AboutPage';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
-import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
-import { ResetPasswordPage } from './pages/ResetPasswordPage';
-import { AuthCallbackPage } from './pages/AuthCallbackPage';
-import { CorporateLoginPage } from './pages/CorporateLoginPage';
-import { DashboardPage } from './pages/DashboardPage';
-import { MasterDataPage } from './pages/MasterDataPage';
-import { OnboardingPage } from './pages/OnboardingPage';
-import { WeeklyPage } from './pages/WeeklyPage';
-import { InsightsPage } from './pages/InsightsPage';
-import { NewsDetailPage } from './pages/NewsDetailPage';
-import { GoldRatesPage } from './pages/GoldRatesPage';
-import { StockScreenerPage } from './pages/StockScreenerPage';
-import { MutualFundScreenerPage } from './pages/MutualFundScreenerPage';
-import { MfRecommendationsPage } from './pages/MfRecommendationsPage';
-import { InsuranceScreenerPage } from './pages/InsuranceScreenerPage';
-import { AiAssistantPage } from './pages/AiAssistantPage';
+const FeaturesPage = React.lazy(() => import('./pages/FeaturesPage').then((m) => ({ default: m.FeaturesPage })));
+const InsightsMarketingPage = React.lazy(() => import('./pages/InsightsMarketingPage').then((m) => ({ default: m.InsightsMarketingPage })));
+const PricingPage = React.lazy(() => import('./pages/PricingPage').then((m) => ({ default: m.PricingPage })));
+const AboutPage = React.lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const LoginPage = React.lazy(() => import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })));
+const RegisterPage = React.lazy(() => import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })));
+const ForgotPasswordPage = React.lazy(() => import('./pages/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })));
+const ResetPasswordPage = React.lazy(() => import('./pages/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })));
+const AuthCallbackPage = React.lazy(() => import('./pages/AuthCallbackPage').then((m) => ({ default: m.AuthCallbackPage })));
+const CorporateLoginPage = React.lazy(() => import('./pages/CorporateLoginPage').then((m) => ({ default: m.CorporateLoginPage })));
+const DashboardPage = React.lazy(() => import('./pages/DashboardPage').then((m) => ({ default: m.DashboardPage })));
+const MasterDataPage = React.lazy(() => import('./pages/MasterDataPage').then((m) => ({ default: m.MasterDataPage })));
+const OnboardingPage = React.lazy(() => import('./pages/OnboardingPage').then((m) => ({ default: m.OnboardingPage })));
+const WeeklyPage = React.lazy(() => import('./pages/WeeklyPage').then((m) => ({ default: m.WeeklyPage })));
+const InsightsPage = React.lazy(() => import('./pages/InsightsPage').then((m) => ({ default: m.InsightsPage })));
+const NewsDetailPage = React.lazy(() => import('./pages/NewsDetailPage').then((m) => ({ default: m.NewsDetailPage })));
+const GoldRatesPage = React.lazy(() => import('./pages/GoldRatesPage').then((m) => ({ default: m.GoldRatesPage })));
+const StockScreenerPage = React.lazy(() => import('./pages/StockScreenerPage').then((m) => ({ default: m.StockScreenerPage })));
+const MutualFundScreenerPage = React.lazy(() => import('./pages/MutualFundScreenerPage').then((m) => ({ default: m.MutualFundScreenerPage })));
+const MfRecommendationsPage = React.lazy(() => import('./pages/MfRecommendationsPage').then((m) => ({ default: m.MfRecommendationsPage })));
+const InsuranceScreenerPage = React.lazy(() => import('./pages/InsuranceScreenerPage').then((m) => ({ default: m.InsuranceScreenerPage })));
+const AiAssistantPage = React.lazy(() => import('./pages/AiAssistantPage').then((m) => ({ default: m.AiAssistantPage })));
 import { PillarGuard } from './components/common/PillarGuard';
 import { FeatureFlagGuard } from './components/common/FeatureFlagGuard';
-import { InsurancePillarPage } from './pages/pillars/InsurancePillarPage';
-import { IncomePillarPage } from './pages/pillars/IncomePillarPage';
-import { WeeklyExpensePredictorPage } from './pages/pillars/WeeklyExpensePredictorPage';
-import { MutualFundPillarPage } from './pages/pillars/MutualFundPillarPage';
-import { EmergencyFundPage } from './pages/pillars/EmergencyFundPage';
-import { SubscriptionPage } from './pages/SubscriptionPage';
-import { ProfilePage } from './pages/ProfilePage';
-import { AchievementsPage } from './pages/AchievementsPage';
-import { ReferralPage } from './pages/ReferralPage';
+const InsurancePillarPage = React.lazy(() => import('./pages/pillars/InsurancePillarPage').then((m) => ({ default: m.InsurancePillarPage })));
+const IncomePillarPage = React.lazy(() => import('./pages/pillars/IncomePillarPage').then((m) => ({ default: m.IncomePillarPage })));
+const WeeklyExpensePredictorPage = React.lazy(() => import('./pages/pillars/WeeklyExpensePredictorPage').then((m) => ({ default: m.WeeklyExpensePredictorPage })));
+const MutualFundPillarPage = React.lazy(() => import('./pages/pillars/MutualFundPillarPage').then((m) => ({ default: m.MutualFundPillarPage })));
+const EmergencyFundPage = React.lazy(() => import('./pages/pillars/EmergencyFundPage').then((m) => ({ default: m.EmergencyFundPage })));
+const SubscriptionPage = React.lazy(() => import('./pages/SubscriptionPage').then((m) => ({ default: m.SubscriptionPage })));
+const ProfilePage = React.lazy(() => import('./pages/ProfilePage').then((m) => ({ default: m.ProfilePage })));
+const AchievementsPage = React.lazy(() => import('./pages/AchievementsPage').then((m) => ({ default: m.AchievementsPage })));
+const ReferralPage = React.lazy(() => import('./pages/ReferralPage').then((m) => ({ default: m.ReferralPage })));
 import { CorporateGuard } from './components/common/CorporateGuard';
-import { CorporateDashboardPage } from './pages/CorporateDashboardPage';
+const CorporateDashboardPage = React.lazy(() => import('./pages/CorporateDashboardPage').then((m) => ({ default: m.CorporateDashboardPage })));
 import { LegalLayout } from './pages/legal/LegalLayout';
 
 const PrivacyPolicyPage = React.lazy(() => import('./pages/legal/PrivacyPolicyPage'));
@@ -80,6 +80,7 @@ export const App: React.FC<AppProps> = ({ initialEntries }) => {
             <ComingSoonProvider>
               <FeatureFlagProvider>
                 <NavigationBridge />
+                <React.Suspense fallback={<SuspenseFallback />}>
                 <Routes>
                   {/* 1. Landing Page */}
                   {/* 1. Public Marketing Routes */}
@@ -430,6 +431,7 @@ export const App: React.FC<AppProps> = ({ initialEntries }) => {
                   {/* 7. Unknown Route Fallback */}
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
+                </React.Suspense>
 
                 {/* Universal Coming Soon / Please Login Modal */}
                 <ComingSoonModal />

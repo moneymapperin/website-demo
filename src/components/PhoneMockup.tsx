@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import logoImg from '../assets/logo.png';
-import mascotImg from '../assets/mascot.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
+import mascotImg from '../assets/mascot.webp';
 import {
   Bell,
   HelpCircle,
@@ -102,8 +102,10 @@ const DashboardPhoneMockup: React.FC<{ className?: string; style?: React.CSSProp
           <div className="px-4 py-2 flex items-center justify-between border-b border-white/[0.05]">
             <div className="flex items-center gap-1.5">
               <img
-                src={logoImg}
+                src={MONEYMAPPER_LOGO}
                 alt="Logo"
+                loading="lazy"
+                decoding="async"
                 className="w-5 h-5 object-contain"
               />
               <span className="text-xs font-bold text-white tracking-tight">MoneyMapper</span>
@@ -774,6 +776,8 @@ const OnboardingPhoneMockup: React.FC<{ className?: string; style?: React.CSSPro
                     <img
                       src={mascotImg}
                       alt="MoneyMapper AI Mascot"
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-contain filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.5)]"
                     />
                   </div>

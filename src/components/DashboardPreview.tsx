@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import logoImg from '../assets/logo.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 import { AiAssistantFeaturePanel } from './AiAssistantFeaturePanel';
 import {
   Bell,
@@ -707,8 +707,10 @@ export const DashboardPreview: React.FC = () => {
           {/* Logo & Brand in Sidebar */}
           <div className="flex items-center gap-2 mb-3 lg:mb-4 px-2 shrink-0">
             <img
-              src={logoImg}
+              src={MONEYMAPPER_LOGO}
               alt="Logo"
+              loading="lazy"
+              decoding="async"
               className="w-5 h-5 object-contain"
             />
             <span className="text-sm font-bold text-white tracking-tight">MoneyMapper</span>

@@ -1,9 +1,10 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, Suspense } from 'react';
 import { Download, Apple } from 'lucide-react';
 import { navigateTo } from '../lib/navigation';
-import { PhoneMockup } from './PhoneMockup';
 import { IosInstallGuide } from './IosInstallGuide';
 import playBadge from '../assets/badges/google-play-badge.webp';
+
+const PhoneMockup = React.lazy(() => import('./PhoneMockup').then((m) => ({ default: m.PhoneMockup })));
 import {
   APK_DOWNLOAD_URL,
   APK_FILE_NAME,
@@ -14,17 +15,73 @@ import {
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isIosGuideOpen, setIsIosGuideOpen] = useState(false);
+  const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(max-width: 767px)').matches
+      : false
+  );
 
   useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e: MediaQueryListEvent) => setIsMobileViewport(e.matches);
+    setIsMobileViewport(mq.matches);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', onChange);
+      return () => mq.removeEventListener('change', onChange);
+    }
+    return undefined;
+  }, []);
+
+  useEffect(() => {
+    if (isMobileViewport) return;
     const v = videoRef.current;
-    if (v) {
+    if (!v) return;
+
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    let cancelled = false;
+
+    const startPlayback = () => {
+      if (cancelled) return;
       v.muted = true;
       const p = v.play();
       if (p && typeof p.catch === 'function') {
         p.catch(() => { });
       }
+    };
+
+    const schedulePlayback = () => {
+      if (cancelled) return;
+      const win = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      if (typeof win.requestIdleCallback === 'function') {
+        idleId = win.requestIdleCallback(startPlayback, { timeout: 1000 });
+      } else {
+        timeoutId = window.setTimeout(startPlayback, 1000);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      schedulePlayback();
+    } else {
+      window.addEventListener('load', schedulePlayback, { once: true });
     }
-  }, []);
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', schedulePlayback);
+      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
+      if (idleId !== undefined && typeof win.cancelIdleCallback === 'function') {
+        win.cancelIdleCallback(idleId);
+      }
+      if (timeoutId !== undefined) {
+        window.clearTimeout(timeoutId);
+      }
+    };
+  }, [isMobileViewport]);
 
   return (
     <section id="home" className="scroll-mt-20 relative overflow-hidden pt-8 pb-16 lg:pt-14 lg:pb-24 isolate">
@@ -33,14 +90,19 @@ export const Hero: React.FC = () => {
         <video
           ref={videoRef}
           className="w-full h-full object-contain object-center opacity-40"
-          autoPlay
           muted
           loop
           playsInline
-          preload="auto"
+          preload="none"
+          poster="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3Crect width='1' height='1' fill='%230b0a14'/%3E%3C/svg%3E"
           aria-hidden="true"
         >
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
+          {!isMobileViewport && (
+            <>
+              <source src="/videos/hero-bg.webm" type="video/webm" />
+              <source src="/videos/hero-bg.mp4" type="video/mp4" />
+            </>
+          )}
         </video>
         <div className="absolute inset-0 bg-gradient-to-b from-[#0b0a14]/40 via-[#0b0a14]/60 to-[#0b0a14]/90" />
       </div>
@@ -169,7 +231,9 @@ export const Hero: React.FC = () => {
           {/* Right Column: Realistic Phone Mockup */}
           <div className="lg:col-span-6 flex items-center justify-center lg:justify-end z-10">
             {/* Realistic Phone Mockup matching exact orientation in reference image 01 */}
-            <PhoneMockup showOnboarding={true} className="transition-transform duration-300 hover:scale-[1.01]" />
+            <Suspense fallback={<div className="w-[300px] sm:w-[320px] min-h-[600px]" aria-hidden="true" />}>
+              <PhoneMockup showOnboarding={true} className="transition-transform duration-300 hover:scale-[1.01]" />
+            </Suspense>
           </div>
 
         </div>

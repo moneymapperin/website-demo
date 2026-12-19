@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { navigateTo } from '../lib/navigation';
 import { Menu, X } from 'lucide-react';
-import logoImg from '../assets/logo.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 
 export const Navbar: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -43,7 +43,7 @@ export const Navbar: React.FC = () => {
             className="flex items-center gap-3 cursor-pointer select-none group shrink-0"
           >
             <img
-              src={logoImg}
+              src={MONEYMAPPER_LOGO}
               alt="MoneyMapper"
               className="h-9 w-9 object-contain group-hover:scale-105 transition-transform duration-200"
             />

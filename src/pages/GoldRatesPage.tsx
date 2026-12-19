@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, RefreshCw, Info } from 'lucide-react';
 import { marketDataService, GoldRateData } from '../services/marketDataService';
 import { ResilienceUtils } from '../services/resilienceUtils';
-import goldBrickImg from '../assets/app/gold_brick.png';
+import goldBrickImg from '../assets/app/gold_brick.webp';
 
 export function formatIndianCurrency(amount: number): string {
   return Math.round(amount)

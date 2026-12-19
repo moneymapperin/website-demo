@@ -20,7 +20,7 @@ import { QuotesSection } from '../components/dashboard/QuotesSection';
 import { DashboardFooter } from '../components/dashboard/DashboardFooter';
 import { DashboardEmptyState } from '../components/dashboard/DashboardEmptyState';
 import { AnnouncementPopup } from '../components/common/AnnouncementPopup';
-import logo3dImg from '../assets/app/log_3d_hd.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -100,7 +100,7 @@ export const DashboardPage: React.FC = () => {
         {/* Logo & Title */}
         <div className="flex items-center space-x-3">
           <img
-            src={logo3dImg}
+            src={MONEYMAPPER_LOGO}
             alt="MoneyMapper"
             className="h-11 w-auto object-contain select-none"
           />

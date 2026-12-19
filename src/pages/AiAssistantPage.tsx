@@ -4,7 +4,7 @@ import { useTheme } from '../context/ThemeContext';
 import { usePlan } from '../hooks/usePlan';
 import { chatIntentService, ChatMessage, normalizeRoute } from '../services/chatIntentService';
 import { APP_COLORS } from '../theme/tokens';
-import mascotImg from '../assets/app/mascot.png';
+import mascotImg from '../assets/app/mascot.webp';
 import {
   Send,
   Lock,

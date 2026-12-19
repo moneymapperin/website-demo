@@ -1,6 +1,6 @@
 import { navigateTo } from '../lib/navigation';
 import { Sparkles, Check, ArrowRight } from 'lucide-react';
-import mascotImg from '../assets/app/mascot.png';
+import mascotImg from '../assets/app/mascot.webp';
 
 export const AIAssistantSection: React.FC = () => {
   const checklist = [

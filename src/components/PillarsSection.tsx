@@ -1,4 +1,5 @@
-import { DashboardPreview } from './DashboardPreview';
+import React, { Suspense } from 'react';
+const DashboardPreview = React.lazy(() => import('./DashboardPreview').then((m) => ({ default: m.DashboardPreview })));
 import { TrendingUp, LayoutGrid, Shield, Wallet, Target } from 'lucide-react';
 
 export const PillarsSection: React.FC = () => {
@@ -99,7 +100,9 @@ export const PillarsSection: React.FC = () => {
 
         {/* Large Wide Dashboard Preview Container */}
         <div className="w-full">
-          <DashboardPreview />
+          <Suspense fallback={<div className="w-full min-h-[540px]" aria-hidden="true" />}>
+            <DashboardPreview />
+          </Suspense>
         </div>
 
       </div>

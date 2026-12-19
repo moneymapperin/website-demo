@@ -27,8 +27,8 @@ import {
   BookOpen,
   User,
 } from 'lucide-react';
-import logoImg from '../../assets/app/logo.png';
-import mascotImg from '../../assets/app/mascot.png';
+import { MONEYMAPPER_LOGO } from '../../config/brand';
+import mascotImg from '../../assets/app/mascot.webp';
 
 export interface AppShellProps {
   children?: React.ReactNode;
@@ -197,7 +197,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
       >
         {/* Brand Header */}
         <div className="p-6 flex items-center gap-3 border-b" style={{ borderColor: isDark ? APP_COLORS.darkBorder : APP_COLORS.borderLight }}>
-          <img src={logoImg} alt="MoneyMapper Logo" className="h-9 w-auto object-contain" />
+          <img src={MONEYMAPPER_LOGO} alt="MoneyMapper Logo" className="h-9 w-auto object-contain" />
           <div className="flex flex-col">
             <span className="font-black text-lg tracking-tight leading-tight">MoneyMapper</span>
             <span className="text-[11px] font-bold text-indigo-500 uppercase tracking-wider">
@@ -384,7 +384,7 @@ export const AppShell: React.FC<AppShellProps> = ({ children }) => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <img src={logoImg} alt="Logo" className="h-7 w-auto object-contain" />
+          <img src={MONEYMAPPER_LOGO} alt="Logo" className="h-7 w-auto object-contain" />
           <span className="font-black text-base">MoneyMapper</span>
         </div>
 

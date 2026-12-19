@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Rocket } from 'lucide-react';
 import { useFeatureFlag } from '../../context/FeatureFlagContext';
 import { formatGoldPrice_DashboardScreen } from '../../lib/formatters';
-import goldBrickImg from '../../assets/app/gold_brick.png';
+import goldBrickImg from '../../assets/app/gold_brick.webp';
 
 export interface GoldTickerProps {
   goldData?: Record<string, any> | null;

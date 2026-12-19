@@ -10,9 +10,9 @@ import { supabase } from '../lib/supabase';
 import { validateReferralCode, REFERRAL_STORAGE_KEY } from '../services/referralService';
 import { calculateDiscountedPrice } from '../config/referralRules';
 import { APP_COLORS } from '../theme/tokens';
-import quarterlyImg from '../assets/app/quarterly_plan.png';
-import halfYearlyImg from '../assets/app/half_yearly_2.png';
-import yearlyImg from '../assets/app/yearly_plan_1.png';
+import quarterlyImg from '../assets/app/quarterly_plan.webp';
+import halfYearlyImg from '../assets/app/half_yearly_2.webp';
+import yearlyImg from '../assets/app/yearly_plan_1.webp';
 
 export interface SubPlan {
   id: string;

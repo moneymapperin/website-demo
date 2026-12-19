@@ -1,5 +1,5 @@
 import React from 'react';
-import spendingImg from '../../assets/app/spending1.png';
+import spendingImg from '../../assets/app/spending1.webp';
 
 export interface EstimatedSpendingLimitProps {
   monthlyIncome: number;

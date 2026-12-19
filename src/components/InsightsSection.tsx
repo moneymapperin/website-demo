@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Building2 } from 'lucide-react';
 import { apiService } from '../services/apiService';
-import logoImg from '../assets/logo.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 
 type LandingArticle = {
   id?: string | number;
@@ -20,44 +20,44 @@ const FALLBACK_ARTICLES: LandingArticle[] = [
     id: 'article-1',
     title: 'India urged to review green finance rules, build workforce for nuclear sector',
     publisher: 'Financial Express',
-    image_url: '/images/news-ocean.jpg',
-    imageFallback: '/images/news-ocean.jpg',
+    image_url: '/images/news-ocean.webp',
+    imageFallback: '/images/news-ocean.webp',
     gradientFallback: 'from-cyan-900 via-teal-950 to-slate-900',
   },
   {
     id: 'article-2',
     title: "$111 billion in new funds set to boost India's growth story",
     publisher: 'MoneyControl',
-    imageFallback: '/images/news-lens.jpg',
+    imageFallback: '/images/news-lens.webp',
     gradientFallback: 'from-neutral-800 via-zinc-900 to-black',
   },
   {
     id: 'article-3',
     title: 'Oil prices edge lower on US-Iran war uncertainty',
     publisher: 'Bloomberg',
-    image_url: '/images/news-oil-war.jpg',
-    imageFallback: '/images/news-oil-war.jpg',
+    image_url: '/images/news-oil-war.webp',
+    imageFallback: '/images/news-oil-war.webp',
     gradientFallback: 'from-orange-600 via-red-900 to-stone-950',
   },
   {
     id: 'article-4',
     title: 'Global bond yields keep fixed-income markets in focus',
     publisher: 'MoneyMapper Briefing',
-    imageFallback: '/images/news-lens.jpg',
+    imageFallback: '/images/news-lens.webp',
     gradientFallback: 'from-blue-950 via-slate-900 to-cyan-950',
   },
   {
     id: 'article-5',
     title: 'Investors watch renewable energy and infrastructure themes',
     publisher: 'MoneyMapper Briefing',
-    imageFallback: '/images/news-ocean.jpg',
+    imageFallback: '/images/news-ocean.webp',
     gradientFallback: 'from-emerald-950 via-teal-950 to-slate-900',
   },
   {
     id: 'article-6',
     title: 'Earnings outlook puts Indian technology shares in focus',
     publisher: 'MoneyMapper Briefing',
-    imageFallback: '/images/news-lens.jpg',
+    imageFallback: '/images/news-lens.webp',
     gradientFallback: 'from-indigo-950 via-slate-900 to-blue-950',
   },
   {
@@ -76,7 +76,7 @@ const FALLBACK_ARTICLES: LandingArticle[] = [
     id: 'article-9',
     title: 'Gold demand keeps precious metals on investor watchlists',
     publisher: 'MoneyMapper Briefing',
-    imageFallback: '/images/gold-bars.jpg',
+    imageFallback: '/images/gold-bars.webp',
     gradientFallback: 'from-amber-950 via-stone-900 to-orange-950',
   },
   {
@@ -95,10 +95,10 @@ const FALLBACK_GRADIENTS = [
 
 const getLocalImageFallback = (title: string): string | undefined => {
   const normalizedTitle = title.toLowerCase();
-  if (/gold|metal|bullion/.test(normalizedTitle)) return '/images/gold-bars.jpg';
-  if (/oil|iran|war/.test(normalizedTitle)) return '/images/news-oil-war.jpg';
-  if (/green|renewable|climate|environment|nuclear/.test(normalizedTitle)) return '/images/news-ocean.jpg';
-  if (/bond|fund|market|invest|stock|earnings|finance|rate/.test(normalizedTitle)) return '/images/news-lens.jpg';
+  if (/gold|metal|bullion/.test(normalizedTitle)) return '/images/gold-bars.webp';
+  if (/oil|iran|war/.test(normalizedTitle)) return '/images/news-oil-war.webp';
+  if (/green|renewable|climate|environment|nuclear/.test(normalizedTitle)) return '/images/news-ocean.webp';
+  if (/bond|fund|market|invest|stock|earnings|finance|rate/.test(normalizedTitle)) return '/images/news-lens.webp';
   return undefined;
 };
 
@@ -134,6 +134,7 @@ const FeedCardImage: React.FC<FeedCardImageProps> = ({ source, localFallback, ti
             src={imageSource}
             alt={title}
             loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
@@ -142,7 +143,7 @@ const FeedCardImage: React.FC<FeedCardImageProps> = ({ source, localFallback, ti
         </>
       ) : (
         <div className="absolute inset-0 flex items-center justify-center bg-[#0b0a14]/25">
-          <img src={logoImg} alt="MoneyMapper" className="h-16 w-16 object-contain opacity-80" />
+          <img src={MONEYMAPPER_LOGO} alt="MoneyMapper" loading="lazy" decoding="async" className="h-16 w-16 object-contain opacity-80" />
         </div>
       )}
     </div>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import mascotImg from '../assets/mascot.png';
+import mascotImg from '../assets/mascot.webp';
 import { Send } from 'lucide-react';
 
 const quickChips = [
@@ -28,6 +28,8 @@ export const AiAssistantFeaturePanel: React.FC = () => {
         <img
           src={mascotImg}
           alt="AI Assistant Mascot"
+          loading="lazy"
+          decoding="async"
           className="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-[0_4px_10px_rgba(59,130,246,0.3)] select-none"
         />
         <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
@@ -59,6 +61,8 @@ export const AiAssistantFeaturePanel: React.FC = () => {
             <img
               src={mascotImg}
               alt="Avatar"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-contain"
             />
           </div>

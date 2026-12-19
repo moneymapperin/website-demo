@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useTheme } from '../../context/ThemeContext';
+import { MONEYMAPPER_LOGO } from '../../config/brand';
 import '../../styles/legal-pages.css';
 
 export const LegalLayout: React.FC = () => {
@@ -39,7 +40,7 @@ export const LegalLayout: React.FC = () => {
       <nav className="top-nav">
         <div className="top-nav-inner">
           <Link to="/" className="brand-link" aria-label="MoneyMapper Home">
-            <img src="/src/assets/logo.png" alt="MoneyMapper" className="logo-img" />
+            <img src={MONEYMAPPER_LOGO} alt="MoneyMapper" className="logo-img" />
             <span className="brand-name">MoneyMapper</span>
           </Link>
           <Link to="/" className="btn-home">Back to Home</Link>

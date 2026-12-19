@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
-import { InsightsSection } from '../components/InsightsSection';
+import React, { useEffect, Suspense } from 'react';
+
+const InsightsSection = React.lazy(() => import('../components/InsightsSection').then((m) => ({ default: m.InsightsSection })));
 
 export const InsightsMarketingPage: React.FC = () => {
   useEffect(() => {
@@ -7,9 +8,9 @@ export const InsightsMarketingPage: React.FC = () => {
   }, []);
 
   return (
-    <>
+    <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
       <InsightsSection />
-    </>
+    </Suspense>
   );
 };
 

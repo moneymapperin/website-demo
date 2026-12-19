@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, PiggyBank, Wallet, Landmark, Shield, TrendingUp } from 'lucide-react';
-import logoImg from '../assets/app/log_3d_hd.png';
+import { MONEYMAPPER_LOGO } from '../config/brand';
 
 interface AuthPageLayoutProps {
   title?: string;
@@ -103,7 +103,7 @@ export const AuthPageLayout: React.FC<AuthPageLayoutProps> = ({
               <div className="relative mb-1.5 flex items-center justify-center">
                 <div className="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#0091FF]/35 blur-xl scale-125 pointer-events-none group-hover:bg-[#0091FF]/50 transition-all" />
                 <img
-                  src={logoImg}
+                  src={MONEYMAPPER_LOGO}
                   alt="MoneyMapper Logo"
                   className="w-14 h-14 sm:w-16 sm:h-16 object-contain relative z-10 drop-shadow-[0_0_18px_rgba(0,145,255,0.8)] select-none group-hover:scale-105 transition-transform"
                 />
