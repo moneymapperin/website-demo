@@ -25,19 +25,45 @@ describe('Android APK Download Button & Config', () => {
   });
 
   it('Hero renders the APK link with correct href, download attribute, and helper text', () => {
-    render(<Hero />);
+    const originalUA = navigator.userAgent;
+    try {
+      // On desktop/other: Google Play badge is shown, APK & iOS buttons are absent
+      Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
+        configurable: true,
+      });
+      const { unmount } = render(<Hero />);
+      expect(screen.queryByRole('link', { name: /Download Android App/i })).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Get MoneyMapper on Google Play/i })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Download web app for iOS/i })).not.toBeInTheDocument();
+      unmount();
 
-    const downloadBtn = screen.getByRole('link', { name: /Download Android App \(APK\)/i });
-    expect(downloadBtn).toBeInTheDocument();
-    expect(downloadBtn).toHaveAttribute('href');
-    expect(downloadBtn.getAttribute('href')).toContain('download=MoneyMapper.apk');
-    expect(downloadBtn.getAttribute('href')).toContain('token=');
-    expect(downloadBtn).toHaveAttribute('download', 'MoneyMapper.apk');
-    expect(downloadBtn).toHaveAttribute('id', 'hero-download-apk-btn');
+      // On Android: Google Play badge is shown, APK & iOS buttons are absent
+      Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (Linux; Android 14; Pixel 7)',
+        configurable: true,
+      });
+      const { unmount: unmountAndroid } = render(<Hero />);
+      expect(screen.queryByRole('link', { name: /Download Android App/i })).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /Get MoneyMapper on Google Play/i })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Download web app for iOS/i })).not.toBeInTheDocument();
+      unmountAndroid();
 
-    expect(
-      screen.getByText('Android only. If asked, allow “Install unknown apps” for your browser.')
-    ).toBeInTheDocument();
+      // On iOS: iOS button is shown, Google Play badge & APK button are absent
+      Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',
+        configurable: true,
+      });
+      render(<Hero />);
+      expect(screen.getByRole('button', { name: /Download web app for iOS/i })).toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: /Get MoneyMapper on Google Play/i })).not.toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: /Download Android App/i })).not.toBeInTheDocument();
+    } finally {
+      Object.defineProperty(navigator, 'userAgent', {
+        value: originalUA,
+        configurable: true,
+      });
+    }
   });
 
   it('Hero does not render button or helper line when APK_DOWNLOAD_URL is empty', async () => {

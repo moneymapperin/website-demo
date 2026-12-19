@@ -21,10 +21,15 @@ html.dark {
   color-scheme: dark;
 }
 
+html,
+body {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
 body {
   background-color: var(--color-bg);
   color: var(--color-text);
-  overflow-x: hidden;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
@@ -151,6 +156,62 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   .backdrop-blur-md {
     -webkit-backdrop-filter: blur(8px);
     backdrop-filter: blur(8px);
+  }
+}
+
+/* Mobile compatibility: iOS Safari & Android Chrome */
+@layer base {
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.min-h-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe-area insets for fixed/sticky top & bottom elements */
+.fixed.top-0 {
+  padding-top: env(safe-area-inset-top);
+}
+
+.fixed.bottom-0 {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+[data-testid="ios-install-banner"] {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+
+footer {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  .fixed.top-0 a,
+  .fixed.top-0 button,
+  nav a,
+  nav button,
+  header a,
+  header button,
+  #hero-get-started-btn,
+  #hero-explore-features-btn,
+  #hero-download-ios-btn,
+  #hero-google-play-btn {
+    min-height: 44px;
   }
 }
 

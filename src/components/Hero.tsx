@@ -1,20 +1,17 @@
 import React, { useRef, useEffect, useState, Suspense } from 'react';
-import { Download, Apple } from 'lucide-react';
+import { Apple } from 'lucide-react';
 import { navigateTo } from '../lib/navigation';
 import { IosInstallGuide } from './IosInstallGuide';
+import { useDeviceOS } from '../hooks/useDeviceOS';
 import playBadge from '../assets/badges/google-play-badge.webp';
+import { PLAY_STORE_URL } from '../config/appDownload';
 
 const PhoneMockup = React.lazy(() => import('./PhoneMockup').then((m) => ({ default: m.PhoneMockup })));
-import {
-  APK_DOWNLOAD_URL,
-  APK_FILE_NAME,
-  getApkDownloadHref,
-  PLAY_STORE_URL,
-} from '../config/appDownload';
 
 export const Hero: React.FC = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isIosGuideOpen, setIsIosGuideOpen] = useState(false);
+  const os = useDeviceOS();
   const [isMobileViewport, setIsMobileViewport] = useState<boolean>(() =>
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(max-width: 767px)').matches
@@ -163,7 +160,7 @@ export const Hero: React.FC = () => {
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-4">
+            <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto mb-9">
               <button
                 id="hero-get-started-btn"
                 onClick={() => navigateTo('/register')}
@@ -178,60 +175,41 @@ export const Hero: React.FC = () => {
               >
                 Explore Features
               </button>
-              {Boolean(APK_DOWNLOAD_URL) && (
-                <a
-                  id="hero-download-apk-btn"
-                  href={getApkDownloadHref()}
-                  download={APK_FILE_NAME}
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-white bg-[#151322] border border-white/15 hover:border-brand-purple/60 hover:bg-[#1c1930] active:scale-[0.98] transition-all text-base inline-flex items-center justify-center gap-2 focus:outline-none cursor-pointer no-underline hover:no-underline"
-                  style={{ textDecoration: 'none' }}
+              {os === 'ios' ? (
+                <button
+                  id="hero-download-ios-btn"
+                  type="button"
+                  onClick={() => setIsIosGuideOpen(true)}
+                  className="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-purple-200 hover:text-white bg-[#151322] border border-brand-purple/40 hover:border-brand-purple hover:bg-[#1c1930] active:scale-[0.98] transition-all text-base inline-flex items-center justify-center gap-2 focus:outline-none cursor-pointer"
                 >
-                  <Download className="w-5 h-5" /> Download Android App
+                  <Apple className="w-5 h-5 text-purple-300" /> Download web app for iOS
+                </button>
+              ) : (
+                <a
+                  id="hero-google-play-btn"
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get MoneyMapper on Google Play"
+                  className="inline-block transition-opacity hover:opacity-90 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/60 rounded-lg"
+                >
+                  <img
+                    src={playBadge}
+                    alt="Get it on Google Play"
+                    width={568}
+                    height={176}
+                    className="h-14 w-auto border-0"
+                  />
                 </a>
               )}
-              <button
-                id="hero-download-ios-btn"
-                type="button"
-                onClick={() => setIsIosGuideOpen(true)}
-                className="w-full sm:w-auto px-8 py-4 rounded-2xl font-semibold text-purple-200 hover:text-white bg-[#151322] border border-brand-purple/40 hover:border-brand-purple hover:bg-[#1c1930] active:scale-[0.98] transition-all text-base inline-flex items-center justify-center gap-2 focus:outline-none cursor-pointer"
-              >
-                <Apple className="w-5 h-5 text-purple-300" /> Download web app for iOS
-              </button>
             </div>
-
-            {/* Google Play Store Badge */}
-            <div className={`flex flex-wrap items-center gap-4 ${Boolean(APK_DOWNLOAD_URL) ? 'mb-3' : 'mb-9'}`}>
-              <a
-                id="hero-google-play-btn"
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get MoneyMapper on Google Play"
-                className="inline-block transition-opacity hover:opacity-90 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/60 rounded-lg"
-              >
-                <img
-                  src={playBadge}
-                  alt="Get it on Google Play"
-                  width={568}
-                  height={176}
-                  className="h-12 sm:h-[52px] w-auto"
-                />
-              </a>
-            </div>
-
-            {Boolean(APK_DOWNLOAD_URL) && (
-              <p className="text-xs text-white/40 mb-9 text-left">
-                Android only. If asked, allow “Install unknown apps” for your browser.
-              </p>
-            )}
 
           </div>
 
           {/* Right Column: Realistic Phone Mockup */}
           <div className="lg:col-span-6 flex items-center justify-center lg:justify-end z-10">
             {/* Realistic Phone Mockup matching exact orientation in reference image 01 */}
-            <Suspense fallback={<div className="w-[300px] sm:w-[320px] min-h-[600px]" aria-hidden="true" />}>
+            <Suspense fallback={<div className="w-full max-w-[300px] sm:max-w-[320px] min-h-[600px]" aria-hidden="true" />}>
               <PhoneMockup showOnboarding={true} className="transition-transform duration-300 hover:scale-[1.01]" />
             </Suspense>
           </div>

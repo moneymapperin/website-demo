@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Lock, Shield, ChevronDown, Mail } from 'lucide-react';
 import { MONEYMAPPER_LOGO } from '../config/brand';
+import { useDeviceOS } from '../hooks/useDeviceOS';
+import { IosInstallGuide } from './IosInstallGuide';
 import playBadge from '../assets/badges/google-play-badge.webp';
 import { APK_FILE_NAME, getApkDownloadHref, PLAY_STORE_URL } from '../config/appDownload';
 
@@ -35,6 +37,8 @@ const YoutubeIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }
 
 export const Footer: React.FC = () => {
   const [contactOpen, setContactOpen] = useState(false);
+  const [isIosGuideOpen, setIsIosGuideOpen] = useState(false);
+  const os = useDeviceOS();
   const contactRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -170,26 +174,37 @@ export const Footer: React.FC = () => {
               })}
             </div>
 
-            {/* Google Play Store Badge & Trademark */}
+            {/* Google Play Store Badge / iOS Web App Link & Trademark */}
             <div className="mt-4 text-left">
-              <a
-                id="footer-google-play-btn"
-                href={PLAY_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Get MoneyMapper on Google Play"
-                className="inline-block transition-opacity hover:opacity-90 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/60 rounded-lg"
-              >
-                <img
-                  src={playBadge}
-                  alt="Get it on Google Play"
-                  width={568}
-                  height={176}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-10 w-auto"
-                />
-              </a>
+              {os === 'ios' ? (
+                <button
+                  id="footer-download-ios-btn"
+                  type="button"
+                  onClick={() => setIsIosGuideOpen(true)}
+                  className="text-xs text-purple-200 hover:text-white underline underline-offset-4 transition-colors cursor-pointer bg-transparent border-0 p-0 text-left"
+                >
+                  Download web app for iOS
+                </button>
+              ) : (
+                <a
+                  id="footer-google-play-btn"
+                  href={PLAY_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Get MoneyMapper on Google Play"
+                  className="inline-block transition-opacity hover:opacity-90 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple/60 rounded-lg"
+                >
+                  <img
+                    src={playBadge}
+                    alt="Get it on Google Play"
+                    width={568}
+                    height={176}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-10 w-auto"
+                  />
+                </a>
+              )}
               <p className="mt-2 text-[10px] text-white/30 leading-snug">
                 Google Play and the Google Play logo are trademarks of Google LLC.
               </p>
@@ -221,16 +236,18 @@ export const Footer: React.FC = () => {
                     </Link>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href={getApkDownloadHref()}
-                    download={APK_FILE_NAME}
-                    rel="noopener noreferrer"
-                    className="text-xs text-white/50 hover:text-white transition-colors text-left py-0.5 block cursor-pointer"
-                  >
-                    Download App (APK)
-                  </a>
-                </li>
+                {os !== 'ios' && (
+                  <li>
+                    <a
+                      href={getApkDownloadHref()}
+                      download={APK_FILE_NAME}
+                      rel="noopener noreferrer"
+                      className="text-xs text-white/50 hover:text-white transition-colors text-left py-0.5 block cursor-pointer"
+                    >
+                      Download App (APK)
+                    </a>
+                  </li>
+                )}
               </ul>
             </div>
 
@@ -354,6 +371,9 @@ export const Footer: React.FC = () => {
         </div>
 
       </div>
+
+      {/* iOS Install Guide Modal */}
+      <IosInstallGuide isOpen={isIosGuideOpen} onClose={() => setIsIosGuideOpen(false)} />
     </footer>
   );
 };

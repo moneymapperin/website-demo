@@ -69,16 +69,17 @@ describe('PWA & iOS Web App Integration', () => {
   });
 
   it('Landing page renders "Download web app for iOS" button directly after "Download APK" in DOM, and clicking opens guide', () => {
+    Object.defineProperty(navigator, 'userAgent', {
+      value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)',
+      configurable: true,
+    });
+
     render(<Hero />);
 
-    const apkBtn = screen.getByRole('link', { name: /Download Android App \(APK\)/i });
+    expect(screen.queryByRole('link', { name: /Download Android App/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Get MoneyMapper on Google Play/i })).not.toBeInTheDocument();
     const iosBtn = screen.getByRole('button', { name: /Download web app for iOS/i });
-
-    expect(apkBtn).toBeInTheDocument();
     expect(iosBtn).toBeInTheDocument();
-
-    // Verify DOM sibling order: iOS button directly follows APK link
-    expect(apkBtn.nextElementSibling).toBe(iosBtn);
 
     // Guide modal is initially closed
     expect(screen.queryByTestId('ios-install-modal')).not.toBeInTheDocument();
